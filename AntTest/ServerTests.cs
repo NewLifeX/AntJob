@@ -78,7 +78,7 @@ public class ServerTests(RpcServerFixture fixture) : IClassFixture<RpcServerFixt
 
         var count = AppService.ClearOnline(600);
         Assert.True(count >= 1);
-        Assert.Null(AppOnline.Find(AppOnline._.ID == online.ID));
+        Assert.Null(AppOnline.FindByID(online.ID));
     }
 
     [Fact(DisplayName = "并发登录只产生一条在线记录")]
@@ -98,7 +98,7 @@ public class ServerTests(RpcServerFixture fixture) : IClassFixture<RpcServerFixt
         await Task.WhenAll(tasks);
 
         Assert.All(tasks, t => Assert.NotNull(t.Result.Item2));
-        Assert.Single(AppOnline.FindAll(AppOnline._.Instance == sessionId));
+        Assert.Equal(1, AppOnline.FindCountByInstance(sessionId));
     }
 
     [Fact(DisplayName = "并发上报累计在线统计")]
@@ -115,7 +115,7 @@ public class ServerTests(RpcServerFixture fixture) : IClassFixture<RpcServerFixt
             fixture.AppService.UpdateOnline(app, new JobTask { Total = 1, Success = 1, Cost = 1, Speed = 1, Status = JobStatus.完成 }, online))).ToArray();
         await Task.WhenAll(tasks);
 
-        var entity = AppOnline.Find(AppOnline._.ID == online.ID);
+        var entity = AppOnline.FindByID(online.ID);
         Assert.NotNull(entity);
         Assert.Equal(10, entity.Total);
         Assert.Equal(10, entity.Success);
@@ -141,13 +141,13 @@ public class ServerTests(RpcServerFixture fixture) : IClassFixture<RpcServerFixt
         var rs = fixture.AppService.Ping(app, fresh, new PingRequest(), "10.0.0.9");
         Assert.NotNull(rs);
 
-        var entity = AppOnline.Find(AppOnline._.ID == online.ID);
+        var entity = AppOnline.FindByID(online.ID);
         Assert.NotNull(entity);
         Assert.True(entity.UpdateTime > DateTime.Now.AddMinutes(-1), $"心跳未刷新更新时间：{entity.UpdateTime:O}");
 
         // 条件删除不能误删刚刷新过的记录
         AppService.ClearOnline(600);
-        Assert.NotNull(AppOnline.Find(AppOnline._.ID == online.ID));
+        Assert.NotNull(AppOnline.FindByID(online.ID));
     }
 
     [Fact(DisplayName = "生产消息返回时消息数已落库")]
@@ -231,7 +231,7 @@ public class ServerTests(RpcServerFixture fixture) : IClassFixture<RpcServerFixt
 
         var total = results.Sum(e => e.Length);
 
-        var entity = AppOnline.Find(AppOnline._.ID == online.ID);
+        var entity = AppOnline.FindByID(online.ID);
         Assert.NotNull(entity);
         Assert.Equal(total, entity.Tasks);
     }
@@ -349,10 +349,10 @@ public class ServerTests(RpcServerFixture fixture) : IClassFixture<RpcServerFixt
         AppOnline.Meta.Session.Execute($"Update {AppOnline.Meta.TableName} Set UpdateTime='{old:yyyy-MM-dd HH:mm:ss}' Where ID={online.ID}");
 
         AppService.ClearOnline(600);
-        Assert.NotNull(AppOnline.Find(AppOnline._.ID == online.ID));
+        Assert.NotNull(AppOnline.FindByID(online.ID));
 
         AppService.ClearOnline(60);
-        Assert.Null(AppOnline.Find(AppOnline._.ID == online.ID));
+        Assert.Null(AppOnline.FindByID(online.ID));
     }
 
     [Fact(DisplayName = "并发生产累计应用消息数")]
@@ -425,7 +425,7 @@ public class ServerTests(RpcServerFixture fixture) : IClassFixture<RpcServerFixt
 
         var count = JobService.ClearItems();
         Assert.True(count >= 1);
-        Assert.Null(JobTask.Find(JobTask._.ID == task.ID));
+        Assert.Null(JobTask.FindByID(task.ID));
     }
 
     [Fact]

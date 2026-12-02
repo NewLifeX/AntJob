@@ -52,7 +52,7 @@ public class HttpIdentityTests(WebHostFixture fixture)
         Assert.NotNull(jobEntity);
 
         // 任务记录应绑定登录时的客户端标识，而不是退化成按IP生成的实例
-        var task = JobTask.Find(JobTask._.JobID == jobEntity.ID);
+        var task = JobTask.FindByJobId(jobEntity.ID);
         Assert.NotNull(task);
         Assert.Equal(clientId, task.Client);
     }

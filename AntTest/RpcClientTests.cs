@@ -104,8 +104,8 @@ public class RpcClientTests(RpcServerFixture fixture) : IClassFixture<RpcServerF
         Assert.NotNull(a1);
         Assert.NotNull(a2);
 
-        var o1 = AppOnline.FindAll(AppOnline._.AppID == a1.ID);
-        var o2 = AppOnline.FindAll(AppOnline._.AppID == a2.ID);
+        var o1 = AppOnline.FindAllByAppID(a1.ID);
+        var o2 = AppOnline.FindAllByAppID(a2.ID);
         Assert.Single(o1);
         Assert.Single(o2);
         Assert.NotEqual(o1[0].Instance, o2[0].Instance);
