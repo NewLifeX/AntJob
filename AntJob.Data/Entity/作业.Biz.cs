@@ -187,7 +187,13 @@ public partial class Job : EntityBase<Job>
     /// <summary>根据编号查找</summary>
     /// <param name="id">编号</param>
     /// <returns>实体对象</returns>
-    public static Job FindByID(Int32 id)
+    public static Job FindByID(Int32 id) => FindByID(id, true);
+
+    /// <summary>根据编号查找</summary>
+    /// <param name="id">编号</param>
+    /// <param name="useCache">是否使用单对象缓存，需要最新参数时应传入 false</param>
+    /// <returns>实体对象</returns>
+    public static Job FindByID(Int32 id, Boolean useCache)
     {
         if (id <= 0) return null;
 
@@ -195,8 +201,10 @@ public partial class Job : EntityBase<Job>
         //if (Meta.Session.Count < 1000) return Meta.Cache.Find(e => e.ID == id);
 
         // 单对象缓存
-        return Meta.SingleCache[id];
-        //return Find(_.ID == id);
+        if (useCache) return Meta.SingleCache[id];
+
+        // 绕过缓存直接查询数据库，确保拿到最新参数
+        return Find(_.ID == id);
     }
 
     /// <summary>根据应用、名称查找</summary>

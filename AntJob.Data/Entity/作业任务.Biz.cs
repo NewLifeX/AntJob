@@ -89,6 +89,11 @@ public partial class JobTask : EntityBase<JobTask>
     /// <returns></returns>
     public static Int32 FindCountByJobId(Int32 jobid) => (Int32)FindCount(_.JobID == jobid);
 
+    /// <summary>根据作业查找任务</summary>
+    /// <param name="jobid">作业</param>
+    /// <returns>实体对象</returns>
+    public static JobTask FindByJobId(Int32 jobid) => Find(_.JobID == jobid);
+
     /// <summary>查找作业下小于指定创建时间的最后一个任务</summary>
     /// <param name="jobid"></param>
     /// <param name="createTime"></param>

@@ -52,13 +52,24 @@ public partial class AppOnline : EntityBase<AppOnline>
     /// <summary>根据实例查找</summary>
     /// <param name="instance">实例</param>
     /// <returns>实体对象</returns>
-    public static AppOnline FindByInstance(String instance)
+    public static AppOnline FindByInstance(String instance) => FindByInstance(instance, true);
+
+    /// <summary>根据实例查找</summary>
+    /// <param name="instance">实例</param>
+    /// <param name="useCache">是否使用实体缓存，冲突后回源数据库时应传入 false</param>
+    /// <returns>实体对象</returns>
+    public static AppOnline FindByInstance(String instance, Boolean useCache)
     {
         // 实体缓存
-        if (Meta.Session.Count < 1000) return Meta.Cache.Find(e => e.Instance == instance);
+        if (useCache && Meta.Session.Count < 1000) return Meta.Cache.Find(e => e.Instance == instance);
 
         return Find(_.Instance == instance);
     }
+
+    /// <summary>根据实例查询数量</summary>
+    /// <param name="instance">实例</param>
+    /// <returns>记录数</returns>
+    public static Int32 FindCountByInstance(String instance) => (Int32)FindCount(_.Instance == instance);
 
     /// <summary>根据应用查找</summary>
     /// <param name="appid">应用</param>
@@ -130,6 +141,11 @@ public partial class AppOnline : EntityBase<AppOnline>
     #endregion
 
     #region 业务操作
+    /// <summary>删除指定更新时间之前的在线记录</summary>
+    /// <param name="time">截止时间，更新时间小于等于该时间的记录将被删除</param>
+    /// <returns>删除条数</returns>
+    public static Int32 DeleteByUpdateTimeBefore(DateTime time) => Delete(_.UpdateTime <= time);
+
     /// <summary>转模型类</summary>
     /// <returns></returns>
     public PeerModel ToModel()
