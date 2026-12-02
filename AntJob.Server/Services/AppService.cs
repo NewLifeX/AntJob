@@ -105,7 +105,7 @@ public class AppService
         catch (Exception) when (online.ID == 0)
         {
             // 同一实例并发登录时可能同时插入而触发唯一约束，冲突后重新加载已有记录
-            var entity = AppOnline.Find(AppOnline._.Instance == online.Instance);
+            var entity = AppOnline.FindByInstance(online.Instance, false);
             if (entity == null) throw;
 
             online = entity;
@@ -231,7 +231,7 @@ public class AppService
     public static Int32 ClearOnline(Int32 timeout = 600)
     {
         // 条件删除由数据库在同一条语句内完成，避免查询后心跳刷新了记录仍被删除
-        return AppOnline.Delete(AppOnline._.UpdateTime <= DateTime.Now.AddSeconds(-timeout));
+        return AppOnline.DeleteByUpdateTimeBefore(DateTime.Now.AddSeconds(-timeout));
     }
 
     /// <summary>获取当前应用的所有在线实例</summary>

@@ -189,7 +189,7 @@ public class JobService(AppService appService, ICacheProvider cacheProvider, ITr
 
         // 找到作业。为了确保能够快速拿到新的作业参数，这里做二次查询
         if (job != null)
-            job = Job.Find(Job._.ID == job.ID);
+            job = Job.FindByID(job.ID, false);
         else
             job = Job.FindByAppIDAndName(app.ID, jobName);
 
