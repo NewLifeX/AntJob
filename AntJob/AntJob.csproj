@@ -53,9 +53,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NewLife.Core" Version="12.0.2026.1024" />
-    <PackageReference Include="NewLife.Remoting" Version="4.0.2026.1024" />
-    <PackageReference Include="NewLife.Stardust" Version="3.10.2026.1024" />
+    <PackageReference Include="NewLife.Core" Version="12.1.2026.1201" />
+    <PackageReference Include="NewLife.Remoting" Version="4.1.2026.1201" />
+    <PackageReference Include="NewLife.Stardust" Version="3.11.2026.1201" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.9.0" Condition="'$(TargetFramework)' != 'net45'" />
   </ItemGroup>
   

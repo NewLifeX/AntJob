@@ -33,7 +33,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NewLife.Stardust" Version="3.10.2026.1024" />
+    <PackageReference Include="NewLife.Stardust" Version="3.11.2026.1201" />
   </ItemGroup>
 
   <ItemGroup>

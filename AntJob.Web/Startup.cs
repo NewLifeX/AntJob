@@ -21,7 +21,7 @@ public class Startup
     public void ConfigureServices(IServiceCollection services)
     {
         // 配置星尘。借助StarAgent，或者读取配置文件 config/star.config 中的服务器地址
-        var star = services.AddStardust(null);
+        services.AddStardust();
 
         // 默认数据目录
         var set = NewLife.Setting.Current;
