@@ -19,9 +19,10 @@ public partial class JobTask : EntityBase<JobTask>
         df.Add(__.Error);
         df.Add(__.Times);
 
-        Meta.Interceptors.Add<IPInterceptor>();
-        Meta.Interceptors.Add<TimeInterceptor>();
-        Meta.Interceptors.Add<TraceInterceptor>();
+        // 过滤器 IPFilter、TimeFilter、TraceFilter
+        Meta.Filters.Add<IPFilter>();
+        Meta.Filters.Add<TimeFilter>();
+        Meta.Filters.Add<TraceFilter>();
     }
 
     /// <summary>验证数据，通过抛出异常的方式提示验证失败。</summary>

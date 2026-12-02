@@ -16,10 +16,10 @@ public partial class AppMessage : EntityBase<AppMessage>
     #region 对象操作
     static AppMessage()
     {
-        // 过滤器 UserInterceptor、TimeInterceptor、IPInterceptor
-        Meta.Interceptors.Add<IPInterceptor>();
-        Meta.Interceptors.Add<TimeInterceptor>();
-        Meta.Interceptors.Add<TraceInterceptor>();
+        // 过滤器 IPFilter、TimeFilter、TraceFilter
+        Meta.Filters.Add<IPFilter>();
+        Meta.Filters.Add<TimeFilter>();
+        Meta.Filters.Add<TraceFilter>();
     }
     #endregion
 

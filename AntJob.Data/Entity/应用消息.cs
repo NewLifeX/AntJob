@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable disable
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Serialization;
@@ -145,13 +146,13 @@ public partial class AppMessage
                 case "Id": _Id = value.ToLong(); break;
                 case "AppID": _AppID = value.ToInt(); break;
                 case "JobID": _JobID = value.ToInt(); break;
-                case "Topic": _Topic = Convert.ToString(value); break;
-                case "Data": _Data = Convert.ToString(value); break;
+                case "Topic": _Topic = value?.ToString() ?? ""; break;
+                case "Data": _Data = value?.ToString() ?? ""; break;
                 case "DelayTime": _DelayTime = value.ToDateTime(); break;
-                case "TraceId": _TraceId = Convert.ToString(value); break;
-                case "CreateIP": _CreateIP = Convert.ToString(value); break;
+                case "TraceId": _TraceId = value?.ToString() ?? ""; break;
+                case "CreateIP": _CreateIP = value?.ToString() ?? ""; break;
                 case "CreateTime": _CreateTime = value.ToDateTime(); break;
-                case "UpdateIP": _UpdateIP = Convert.ToString(value); break;
+                case "UpdateIP": _UpdateIP = value?.ToString() ?? ""; break;
                 case "UpdateTime": _UpdateTime = value.ToDateTime(); break;
                 default: base[name] = value; break;
             }

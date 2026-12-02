@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable disable
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Serialization;
@@ -441,14 +442,14 @@ public partial class Job
             {
                 case "ID": _ID = value.ToInt(); break;
                 case "AppID": _AppID = value.ToInt(); break;
-                case "Name": _Name = Convert.ToString(value); break;
-                case "ClassName": _ClassName = Convert.ToString(value); break;
-                case "DisplayName": _DisplayName = Convert.ToString(value); break;
+                case "Name": _Name = value?.ToString() ?? ""; break;
+                case "ClassName": _ClassName = value?.ToString() ?? ""; break;
+                case "DisplayName": _DisplayName = value?.ToString() ?? ""; break;
                 case "Enable": _Enable = value.ToBoolean(); break;
                 case "Mode": _Mode = (JobModes)value.ToInt(); break;
-                case "Cron": _Cron = Convert.ToString(value); break;
-                case "HistoryCron": _HistoryCron = Convert.ToString(value); break;
-                case "Topic": _Topic = Convert.ToString(value); break;
+                case "Cron": _Cron = value?.ToString() ?? ""; break;
+                case "HistoryCron": _HistoryCron = value?.ToString() ?? ""; break;
+                case "Topic": _Topic = value?.ToString() ?? ""; break;
                 case "MessageCount": _MessageCount = value.ToInt(); break;
                 case "DataTime": _DataTime = value.ToDateTime(); break;
                 case "End": _End = value.ToDateTime(); break;
@@ -470,17 +471,17 @@ public partial class Job
                 case "Speed": _Speed = value.ToInt(); break;
                 case "LastStatus": _LastStatus = (JobStatus)value.ToInt(); break;
                 case "LastTime": _LastTime = value.ToDateTime(); break;
-                case "QuietTime": _QuietTime = Convert.ToString(value); break;
-                case "Data": _Data = Convert.ToString(value); break;
+                case "QuietTime": _QuietTime = value?.ToString() ?? ""; break;
+                case "Data": _Data = value?.ToString() ?? ""; break;
                 case "CreateUserID": _CreateUserID = value.ToInt(); break;
-                case "CreateUser": _CreateUser = Convert.ToString(value); break;
+                case "CreateUser": _CreateUser = value?.ToString() ?? ""; break;
                 case "CreateTime": _CreateTime = value.ToDateTime(); break;
-                case "CreateIP": _CreateIP = Convert.ToString(value); break;
+                case "CreateIP": _CreateIP = value?.ToString() ?? ""; break;
                 case "UpdateUserID": _UpdateUserID = value.ToInt(); break;
-                case "UpdateUser": _UpdateUser = Convert.ToString(value); break;
+                case "UpdateUser": _UpdateUser = value?.ToString() ?? ""; break;
                 case "UpdateTime": _UpdateTime = value.ToDateTime(); break;
-                case "UpdateIP": _UpdateIP = Convert.ToString(value); break;
-                case "Remark": _Remark = Convert.ToString(value); break;
+                case "UpdateIP": _UpdateIP = value?.ToString() ?? ""; break;
+                case "Remark": _Remark = value?.ToString() ?? ""; break;
                 default: base[name] = value; break;
             }
         }

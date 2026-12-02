@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable disable
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Serialization;
@@ -192,18 +193,18 @@ public partial class JobError
                 case "AppID": _AppID = value.ToInt(); break;
                 case "JobID": _JobID = value.ToInt(); break;
                 case "TaskID": _TaskID = value.ToInt(); break;
-                case "Client": _Client = Convert.ToString(value); break;
+                case "Client": _Client = value?.ToString() ?? ""; break;
                 case "DataTime": _DataTime = value.ToDateTime(); break;
                 case "End": _End = value.ToDateTime(); break;
-                case "Data": _Data = Convert.ToString(value); break;
-                case "Server": _Server = Convert.ToString(value); break;
+                case "Data": _Data = value?.ToString() ?? ""; break;
+                case "Server": _Server = value?.ToString() ?? ""; break;
                 case "ProcessID": _ProcessID = value.ToInt(); break;
-                case "TraceId": _TraceId = Convert.ToString(value); break;
-                case "CreateIP": _CreateIP = Convert.ToString(value); break;
+                case "TraceId": _TraceId = value?.ToString() ?? ""; break;
+                case "CreateIP": _CreateIP = value?.ToString() ?? ""; break;
                 case "CreateTime": _CreateTime = value.ToDateTime(); break;
-                case "UpdateIP": _UpdateIP = Convert.ToString(value); break;
+                case "UpdateIP": _UpdateIP = value?.ToString() ?? ""; break;
                 case "UpdateTime": _UpdateTime = value.ToDateTime(); break;
-                case "Remark": _Remark = Convert.ToString(value); break;
+                case "Remark": _Remark = value?.ToString() ?? ""; break;
                 default: base[name] = value; break;
             }
         }

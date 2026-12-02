@@ -53,7 +53,7 @@
         <Column Name="Enable" DataType="Boolean" Description="启用" />
         <Column Name="JobCount" DataType="Int32" Description="作业数。该应用下作业个数" />
         <Column Name="MessageCount" DataType="Int32" Description="消息数。该应用下消息条数" />
-        <Column Name="ManagerId" DataType="Int32" Map="XCode.Membership.User@ID@Name" Description="管理人。负责该应用的管理员" />
+        <Column Name="ManagerId" DataType="Int32" Map="XCode.Membership.User@Id@Name" Description="管理人。负责该应用的管理员" />
         <Column Name="Manager" DataType="String" Description="管理者" />
         <Column Name="CreateUserID" DataType="Int32" Description="创建人" Category="扩展" />
         <Column Name="CreateUser" DataType="String" Description="创建者" Category="扩展" />

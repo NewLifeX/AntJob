@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable disable
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Serialization;
@@ -236,26 +237,26 @@ public partial class App
             switch (name)
             {
                 case "ID": _ID = value.ToInt(); break;
-                case "Name": _Name = Convert.ToString(value); break;
-                case "DisplayName": _DisplayName = Convert.ToString(value); break;
-                case "Secret": _Secret = Convert.ToString(value); break;
-                case "Category": _Category = Convert.ToString(value); break;
-                case "Version": _Version = Convert.ToString(value); break;
+                case "Name": _Name = value?.ToString() ?? ""; break;
+                case "DisplayName": _DisplayName = value?.ToString() ?? ""; break;
+                case "Secret": _Secret = value?.ToString() ?? ""; break;
+                case "Category": _Category = value?.ToString() ?? ""; break;
+                case "Version": _Version = value?.ToString() ?? ""; break;
                 case "CompileTime": _CompileTime = value.ToDateTime(); break;
                 case "Enable": _Enable = value.ToBoolean(); break;
                 case "JobCount": _JobCount = value.ToInt(); break;
                 case "MessageCount": _MessageCount = value.ToInt(); break;
                 case "ManagerId": _ManagerId = value.ToInt(); break;
-                case "Manager": _Manager = Convert.ToString(value); break;
+                case "Manager": _Manager = value?.ToString() ?? ""; break;
                 case "CreateUserID": _CreateUserID = value.ToInt(); break;
-                case "CreateUser": _CreateUser = Convert.ToString(value); break;
+                case "CreateUser": _CreateUser = value?.ToString() ?? ""; break;
                 case "CreateTime": _CreateTime = value.ToDateTime(); break;
-                case "CreateIP": _CreateIP = Convert.ToString(value); break;
+                case "CreateIP": _CreateIP = value?.ToString() ?? ""; break;
                 case "UpdateUserID": _UpdateUserID = value.ToInt(); break;
-                case "UpdateUser": _UpdateUser = Convert.ToString(value); break;
+                case "UpdateUser": _UpdateUser = value?.ToString() ?? ""; break;
                 case "UpdateTime": _UpdateTime = value.ToDateTime(); break;
-                case "UpdateIP": _UpdateIP = Convert.ToString(value); break;
-                case "Remark": _Remark = Convert.ToString(value); break;
+                case "UpdateIP": _UpdateIP = value?.ToString() ?? ""; break;
+                case "Remark": _Remark = value?.ToString() ?? ""; break;
                 default: base[name] = value; break;
             }
         }
@@ -265,10 +266,10 @@ public partial class App
     #region 关联映射
     /// <summary>管理人</summary>
     [XmlIgnore, IgnoreDataMember, ScriptIgnore]
-    public XCode.Membership.User MyManager => Extends.Get(nameof(MyManager), k => XCode.Membership.User.FindByID(ManagerId));
+    public XCode.Membership.User MyManager => Extends.Get(nameof(MyManager), k => XCode.Membership.User.FindById(ManagerId));
 
     /// <summary>管理人</summary>
-    [Map(nameof(ManagerId), typeof(XCode.Membership.User), "ID")]
+    [Map(nameof(ManagerId), typeof(XCode.Membership.User), "Id")]
     public String ManagerName => MyManager?.Name;
 
     #endregion

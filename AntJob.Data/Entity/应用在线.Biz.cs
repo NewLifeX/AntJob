@@ -17,10 +17,10 @@ public partial class AppOnline : EntityBase<AppOnline>
         //var df = Meta.Factory.AdditionalFields;
         //df.Add(__.AppID);
 
-        // 过滤器 UserInterceptor、TimeInterceptor、IPInterceptor
-        Meta.Interceptors.Add<TimeInterceptor>();
-        Meta.Interceptors.Add<IPInterceptor>();
-        Meta.Interceptors.Add<TraceInterceptor>();
+        // 过滤器 TimeFilter、IPFilter、TraceFilter
+        Meta.Filters.Add<TimeFilter>();
+        Meta.Filters.Add<IPFilter>();
+        Meta.Filters.Add<TraceFilter>();
     }
     #endregion
 

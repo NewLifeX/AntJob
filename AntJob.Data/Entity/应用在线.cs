@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable disable
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.Serialization;
@@ -244,13 +245,13 @@ public partial class AppOnline
             {
                 case "ID": _ID = value.ToInt(); break;
                 case "AppID": _AppID = value.ToInt(); break;
-                case "Instance": _Instance = Convert.ToString(value); break;
-                case "Client": _Client = Convert.ToString(value); break;
-                case "Name": _Name = Convert.ToString(value); break;
+                case "Instance": _Instance = value?.ToString() ?? ""; break;
+                case "Client": _Client = value?.ToString() ?? ""; break;
+                case "Name": _Name = value?.ToString() ?? ""; break;
                 case "ProcessId": _ProcessId = value.ToInt(); break;
-                case "Version": _Version = Convert.ToString(value); break;
+                case "Version": _Version = value?.ToString() ?? ""; break;
                 case "CompileTime": _CompileTime = value.ToDateTime(); break;
-                case "Server": _Server = Convert.ToString(value); break;
+                case "Server": _Server = value?.ToString() ?? ""; break;
                 case "Enable": _Enable = value.ToBoolean(); break;
                 case "Tasks": _Tasks = value.ToInt(); break;
                 case "Total": _Total = value.ToLong(); break;
@@ -258,12 +259,12 @@ public partial class AppOnline
                 case "Error": _Error = value.ToLong(); break;
                 case "Cost": _Cost = value.ToLong(); break;
                 case "Speed": _Speed = value.ToLong(); break;
-                case "LastKey": _LastKey = Convert.ToString(value); break;
-                case "TraceId": _TraceId = Convert.ToString(value); break;
+                case "LastKey": _LastKey = value?.ToString() ?? ""; break;
+                case "TraceId": _TraceId = value?.ToString() ?? ""; break;
                 case "CreateTime": _CreateTime = value.ToDateTime(); break;
-                case "CreateIP": _CreateIP = Convert.ToString(value); break;
+                case "CreateIP": _CreateIP = value?.ToString() ?? ""; break;
                 case "UpdateTime": _UpdateTime = value.ToDateTime(); break;
-                case "UpdateIP": _UpdateIP = Convert.ToString(value); break;
+                case "UpdateIP": _UpdateIP = value?.ToString() ?? ""; break;
                 default: base[name] = value; break;
             }
         }
