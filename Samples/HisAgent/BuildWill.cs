@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Linq;
 using AntJob;
 using AntJob.Extensions;
 using HisData;
@@ -24,7 +25,7 @@ class BuildWill : DataHandler
     {
         // 指定要抽取数据的实体类以及时间字段
         Factory = ZYBH0.Meta.Factory;
-        Field = ZYBH0._.CreateTime;
+        Field = Factory.Fields.FirstOrDefault(e => e.Name == ZYBH0.__.CreateTime);
 
         base.Init();
     }
