@@ -1,5 +1,26 @@
 # AntJob 版本更新历史
 
+## v5.1.2026.1202 (2026-12-02)
+
+### 依赖升级与工程
+- **NewLife 依赖对齐 12 月正式版**：NewLife.Core 12.1.2026.1201、NewLife.Remoting 4.1.2026.1201、NewLife.Stardust 3.11.2026.1201、NewLife.XCode 12.4.2026.1201、NewLife.MySql 1.7.2026.1201、NewLife.Redis 7.0.2026.1201、NewLife.Cube.Core 6.17.2026.1202、NewLife.UnitTest 1.2.2026.1201，全部为最新正式版
+- **工具链**：Microsoft.SourceLink.GitHub 11.0.100、Microsoft.CodeAnalysis.CSharp.Scripting 5.12.0、Microsoft.NET.Test.Sdk 18.12.0、coverlet.collector 10.1.1
+- **实体重生成**：数据层与 HisData 示例实体按 XCode 12.4 模板重生成，同步 `#nullable disable`、`value?.ToString() ?? ""` 字符串赋值与 `Meta.Filters` 过滤器写法；`ManagerId` 关联映射修正为 `User@Id@Name`
+- **Stardust 适配**：Web 启动改用 Stardust 3.11 的 `AddStardust()` 新签名
+
+### 数据层与查询
+- **在线记录**：`AppOnline` 新增 `FindCountByInstance` 与 `DeleteByUpdateTimeBefore` 条件删除；`FindByInstance` 增加 `useCache` 重载，唯一约束冲突回源时可绕过实体缓存
+- **作业与任务**：`Job.FindByID` 增加 `useCache` 重载，需要最新参数时绕过单对象缓存；`JobTask` 新增 `FindByJobId`
+- **查询边界**：服务层、测试与示例统一改用实体 Biz 查询方法，消除跨程序集字段句柄（XC0001）告警
+
+### 测试与文档
+- **测试**：AntTest 223 项、AntTest.Web 25 项全部通过，断言行为保持不变
+- **CI**：NuGet 发布迁移到 Trusted Publishing；GitHub Actions 升级到最新主版本，消除 Node.js 20 弃用告警
+- **文档**：生态版图同步至 8 层 44 项，补充 XCode 实体字段分层约定
+
+> 本版为维护版：依赖对齐与内部查询收敛，公共 API 仅新增数据层查询辅助方法，现有运行时行为不变。
+
+---
 ## v5.1.2026.1028 (2026-10-28)
 
 ### 通信与调度

@@ -30,7 +30,7 @@
     <RepositoryUrl>https://github.com/NewLifeX/AntJob</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>新生命团队;X组件;NewLife;AOT;NativeAOT;本地化;$(AssemblyName)</PackageTags>
-    <PackageReleaseNotes>原生 AOT 就绪，处理器与数据模型在裁剪后仍可实例化；新增 11 种语言运行时词表，数据工厂、数据抽取与连接名相关异常消息支持本地化；HTTP 通道与 WebSocket 通知贯通后，DataHandler、SqlHandler、MessageHandler 与 CSharpHandler 均可走 HTTP 接入；执行与上报异常不再抛到线程池；包描述中英双语并补齐 AOT/本地化标签；跟随核心库升级到 NewLife.Core 12、Remoting 4.0、XCode 12.3 最新正式版</PackageReleaseNotes>
+    <PackageReleaseNotes>依赖对齐 NewLife.XCode 12.4 最新正式版；数据模型按 XCode 12.4 模板重生成，过滤器迁移到 Meta.Filters；本地化词表与 AOT 标注保持 0 告警；本版为维护版，公共 API 行为不变</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>

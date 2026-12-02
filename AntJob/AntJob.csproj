@@ -30,7 +30,7 @@
     <RepositoryUrl>https://github.com/NewLifeX/AntJob</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>新生命团队;X组件;NewLife;AOT;NativeAOT;本地化;$(AssemblyName)</PackageTags>
-    <PackageReleaseNotes>原生 AOT 就绪，AOT/裁剪分析器 0 告警，泛型处理器注册补齐裁剪标注；HTTP 通道完整化，客户端按地址自动选择 HTTP 或 TCP RPC，直接对接 AntWeb 无需独立服务端；新增 WebSocket 下行通知并支持断线补偿拉取；新增 UseRegistry 注册中心解析开关与 MessageIdlePeriod 空闲周期配置；上报幂等与锁超时保护，重复或乱序上报不再污染统计；调度循环多作业并行申请，动态处理器按名称建索引；内置 11 种语言运行时词表，包描述中英双语；依赖对齐 NewLife.* 2026-10-24 最新正式版</PackageReleaseNotes>
+    <PackageReleaseNotes>依赖对齐 NewLife.Core 12.1、NewLife.Remoting 4.1、NewLife.Stardust 3.11 最新正式版；工具链升级 Microsoft.SourceLink.GitHub 11.0.100 与 Microsoft.CodeAnalysis.CSharp.Scripting 5.12.0；本版为维护版，公共 API 与运行时行为不变</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
