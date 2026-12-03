@@ -15,7 +15,7 @@
 ![GitHub top language](https://img.shields.io/github/languages/top/newlifex/antjob?logo=github)
 
 <!-- lang:start -->
-🌐 [简体中文](https://github.com/NewLifeX/AntJob/blob/master/README.zh-CN.md) | [繁體中文](https://github.com/NewLifeX/AntJob/blob/master/README.zh-TW.md) | [Español](https://github.com/NewLifeX/AntJob/blob/master/README.es.md) | [Deutsch](https://github.com/NewLifeX/AntJob/blob/master/README.de.md) | [日本語](https://github.com/NewLifeX/AntJob/blob/master/README.ja.md) | [Français](https://github.com/NewLifeX/AntJob/blob/master/README.fr.md) | [Português](https://github.com/NewLifeX/AntJob/blob/master/README.pt.md) | [Русский](https://github.com/NewLifeX/AntJob/blob/master/README.ru.md) | [한국어](https://github.com/NewLifeX/AntJob/blob/master/README.ko.md) | [العربية](https://github.com/NewLifeX/AntJob/blob/master/README.ar.md)
+🌐 [简体中文](https://github.com/NewLifeX/AntJob/blob/master/README.zh-CN.md) | [繁體中文](https://github.com/NewLifeX/AntJob/blob/master/README.zh-TW.md) | [Español](https://github.com/NewLifeX/AntJob/blob/master/README.es.md) | [Deutsch](https://github.com/NewLifeX/AntJob/blob/master/README.de.md) | [日本語](https://github.com/NewLifeX/AntJob/blob/master/README.ja.md) | [Français](https://github.com/NewLifeX/AntJob/blob/master/README.fr.md) | [Português](https://github.com/NewLifeX/AntJob/blob/master/README.pt.md) | [Русский](https://github.com/NewLifeX/AntJob/blob/master/README.ru.md) | [Italiano](https://github.com/NewLifeX/AntJob/blob/master/README.it.md) | [Nederlands](https://github.com/NewLifeX/AntJob/blob/master/README.nl.md) | [Polski](https://github.com/NewLifeX/AntJob/blob/master/README.pl.md) | [Türkçe](https://github.com/NewLifeX/AntJob/blob/master/README.tr.md) | [Bahasa Indonesia](https://github.com/NewLifeX/AntJob/blob/master/README.id.md) | [فارسی](https://github.com/NewLifeX/AntJob/blob/master/README.fa.md) | [한국어](https://github.com/NewLifeX/AntJob/blob/master/README.ko.md) | [Tiếng Việt](https://github.com/NewLifeX/AntJob/blob/master/README.vi.md) | [العربية](https://github.com/NewLifeX/AntJob/blob/master/README.ar.md) | [ไทย](https://github.com/NewLifeX/AntJob/blob/master/README.th.md) | [Bahasa Melayu](https://github.com/NewLifeX/AntJob/blob/master/README.ms.md)
 <!-- lang:end -->
 
 **AntJob** is a distributed task and real-time data scheduling platform built purely in .NET: any large job is split into parallel time/data slices, dispatched to elastic worker nodes, retried on failure and replayed for backfill, with a web console for live monitoring.
@@ -545,7 +545,7 @@ Push a `v`-prefixed tag (for example `v5.0.2026.1024`) to trigger `.github/workf
 
 ## Team
 
-<img src="https://github.com/NewLifeX/AntJob/raw/master/Doc/ant.png" width="96" align="left" alt="AntJob" />
+<img src="Doc/ant.png" width="96" align="left" alt="AntJob" />
 
 <img src="https://newlifex.com/logo.png" width="48" align="right" alt="NewLife" />
 
