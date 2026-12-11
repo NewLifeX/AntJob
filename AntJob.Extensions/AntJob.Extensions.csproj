@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.1;netstandard2.0;net45;net8.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.1;netstandard2.0;net45;net8.0;net10.0</TargetFrameworks>
     <AssemblyTitle>AntJob Extensions Library</AssemblyTitle>
     <Description>AntJob extension components on top of the core SDK: SQL-driven, message-driven and dynamic-script scheduling modes. NativeAOT-ready, with built-in runtime localization; targets .NET Framework 4.5, .NET Standard 2.0/2.1 and .NET 8.0.</Description>
     <Company>新生命开发团队</Company>
@@ -30,7 +30,7 @@
     <RepositoryUrl>https://github.com/NewLifeX/AntJob</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>新生命团队;X组件;NewLife;AOT;NativeAOT;本地化;$(AssemblyName)</PackageTags>
-    <PackageReleaseNotes>依赖对齐 NewLife.XCode 12.4 与 Roslyn 脚本组件 5.12.0 最新正式版；新增 C# 动态脚本处理器 CSharpHandler（自核心包下沉，命名空间 AntJob.Extensions），核心包不再携带 Roslyn 传递依赖；数据模型按 XCode 12.4 模板重生成，过滤器迁移到 Meta.Filters；本地化词表与 AOT 标注保持 0 告警；本版为维护版，核心公共 API 行为不变</PackageReleaseNotes>
+    <PackageReleaseNotes>依赖对齐 NewLife.XCode 12.4 与 Roslyn 脚本组件最新正式版；新增 net10.0 目标框架（net8 用 Roslyn 4.14、net10 用 Roslyn 5.12，避免把 10.x System.* 传递依赖带给 net8 下游）；新增 C# 动态脚本处理器 CSharpHandler（自核心包下沉，命名空间 AntJob.Extensions），核心包不再携带 Roslyn 传递依赖；数据模型按 XCode 12.4 模板重生成，过滤器迁移到 Meta.Filters；本地化词表与 AOT 标注保持 0 告警；本版为维护版，核心公共 API 行为不变</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
@@ -40,7 +40,7 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net461' or '$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'netstandard2.1'">
-    <!-- C#脚本组件仅提供 netstandard2.0 资产，其 System.* 依赖会触发 TFM 支持性警告，实际通过兼容层加载 -->
+    <!-- C#脚本组件在 netstandard 目标下使用 netstandard2.0 资产，其 System.* 依赖会触发 TFM 支持性警告，实际通过兼容层加载 -->
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
   </PropertyGroup>
 
@@ -63,7 +63,15 @@
 
   <ItemGroup>
     <PackageReference Include="NewLife.XCode" Version="12.4.2026.1201" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.12.0" Condition="'$(TargetFramework)' != 'net45'" />
+  </ItemGroup>
+
+  <!-- Roslyn 脚本组件按目标框架分版本：net8 用 4.14（自带 net8.0 资产，只拖 9.x System.*），
+       net10 用 5.12（自带 net10.0 资产，零额外 System.* 依赖）；netstandard 目标沿用 5.12 的 netstandard2.0 资产 -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.14.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' != 'net45' and '$(TargetFramework)' != 'net8.0'">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.12.0" />
   </ItemGroup>
 
   <ItemGroup>
