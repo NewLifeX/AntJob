@@ -13,7 +13,8 @@ services.AddStardust();
 // 实例化调度器
 services.AddAntJob()
     .AddHandler<SqlHandler>()
-    .AddHandler<SqlMessage>();
+    .AddHandler<SqlMessage>()
+    .AddHandler<CSharpHandler>();
 
 // 友好退出
 var host = services.BuildHost();
