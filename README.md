@@ -204,7 +204,7 @@ AntJob uses the "ants moving house" idea to split any large task into small piec
 | Visual monitoring | Web console for real-time job curves, task status and online nodes |
 | Job panel | Dynamic parameter adjustment plus runtime statistics from the console |
 | Pluggable providers | `IJobProvider` implementations for network, file and local custom sources |
-| Light dependencies | The core relies on NewLife's own ecosystem (logging, configuration, tracing), reducing external complexity |
+| Light dependencies | The core relies on NewLife's own ecosystem (logging, configuration, tracing), reducing external complexity; Roslyn scripting lives in `AntJob.Extensions` only, so the core package ships no CodeAnalysis/System.* transitive dependencies |
 | Cross-platform and multi-TFM | From .NET Framework 4.5 to .NET 8/9 |
 | Strong naming and long-term compatibility | Convenient for enterprise private deployment and secondary packaging |
 
