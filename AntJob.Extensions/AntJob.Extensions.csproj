@@ -30,13 +30,18 @@
     <RepositoryUrl>https://github.com/NewLifeX/AntJob</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>新生命团队;X组件;NewLife;AOT;NativeAOT;本地化;$(AssemblyName)</PackageTags>
-    <PackageReleaseNotes>依赖对齐 NewLife.XCode 12.4 最新正式版；数据模型按 XCode 12.4 模板重生成，过滤器迁移到 Meta.Filters；本地化词表与 AOT 标注保持 0 告警；本版为维护版，公共 API 行为不变</PackageReleaseNotes>
+    <PackageReleaseNotes>依赖对齐 NewLife.XCode 12.4 与 Roslyn 脚本组件 5.12.0 最新正式版；新增 C# 动态脚本处理器 CSharpHandler（自核心包下沉，命名空间 AntJob.Extensions），核心包不再携带 Roslyn 传递依赖；数据模型按 XCode 12.4 模板重生成，过滤器迁移到 Meta.Filters；本地化词表与 AOT 标注保持 0 告警；本版为维护版，核心公共 API 行为不变</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <PackageReadmeFile>README.nuget.md</PackageReadmeFile>
     <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net461' or '$(TargetFramework)' == 'netstandard2.0' or '$(TargetFramework)' == 'netstandard2.1'">
+    <!-- C#脚本组件仅提供 netstandard2.0 资产，其 System.* 依赖会触发 TFM 支持性警告，实际通过兼容层加载 -->
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
   </PropertyGroup>
 
   <ItemGroup>
@@ -58,6 +63,7 @@
 
   <ItemGroup>
     <PackageReference Include="NewLife.XCode" Version="12.4.2026.1201" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.12.0" Condition="'$(TargetFramework)' != 'net45'" />
   </ItemGroup>
 
   <ItemGroup>

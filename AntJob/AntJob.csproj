@@ -30,7 +30,7 @@
     <RepositoryUrl>https://github.com/NewLifeX/AntJob</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>新生命团队;X组件;NewLife;AOT;NativeAOT;本地化;$(AssemblyName)</PackageTags>
-    <PackageReleaseNotes>依赖对齐 NewLife.Core 12.1、NewLife.Remoting 4.1、NewLife.Stardust 3.11 最新正式版；工具链升级 Microsoft.SourceLink.GitHub 11.0.100 与 Microsoft.CodeAnalysis.CSharp.Scripting 5.12.0；本版为维护版，公共 API 与运行时行为不变</PackageReleaseNotes>
+    <PackageReleaseNotes>依赖对齐 NewLife.Core 12.1、NewLife.Remoting 4.1、NewLife.Stardust 3.11 最新正式版；C# 脚本处理器与 Roslyn 依赖下沉到 NewLife.AntJob.Extensions，核心包不再携带 Microsoft.CodeAnalysis 相关传递依赖；本版为维护版，核心公共 API 与运行时行为不变</PackageReleaseNotes>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
@@ -40,11 +40,6 @@
     <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
   
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net461'">
-    <!-- C#脚本组件仅提供 netstandard2.0 资产，其依赖在 net461 下会触发 TFM 支持性警告，实际通过 netstandard 兼容层加载 -->
-    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
-  </PropertyGroup>
-
   <ItemGroup>
     <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100">
       <PrivateAssets>all</PrivateAssets>
@@ -56,7 +51,6 @@
     <PackageReference Include="NewLife.Core" Version="12.1.2026.1201" />
     <PackageReference Include="NewLife.Remoting" Version="4.1.2026.1201" />
     <PackageReference Include="NewLife.Stardust" Version="3.11.2026.1201" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.12.0" Condition="'$(TargetFramework)' != 'net45'" />
   </ItemGroup>
   
   <ItemGroup>

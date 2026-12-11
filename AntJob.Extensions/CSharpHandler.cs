@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis.CSharp.Scripting;
 using Microsoft.CodeAnalysis.Scripting;
 #endif
 
-namespace AntJob.Handlers;
+namespace AntJob.Extensions;
 
 /// <summary>C#代码处理器，定时执行一段C#代码</summary>
 /// <remarks>

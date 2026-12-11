@@ -3,3 +3,4 @@
 "Data extraction is not configured.": "未设置数据抽取配置。"
 "Field data of type [{0}] cannot be extracted.": "无法抽取[{0}]类型的字段数据。"
 "Connection name is not specified for [{0}].": "未为[{0}]指定连接名。"
+"C# scripting is not supported on net45; use net461 or later.": "net45 不支持C#脚本执行，请使用 net461 及以上版本"

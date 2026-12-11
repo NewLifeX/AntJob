@@ -3,3 +3,4 @@
 "Data extraction is not configured.": "لم يتم تكوين استخراج البيانات."
 "Field data of type [{0}] cannot be extracted.": "لا يمكن استخراج بيانات الحقل من النوع [{0}]."
 "Connection name is not specified for [{0}].": "لم يتم تحديد اسم الاتصال لـ [{0}]."
+"C# scripting is not supported on net45; use net461 or later.": "برمجة C# غير مدعومة على net45؛ استخدم net461 أو أحدث."
