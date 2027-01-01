@@ -62,7 +62,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NewLife.XCode" Version="12.4.2026.1201" />
+    <PackageReference Include="NewLife.XCode" Version="12.5.2027.101" />
   </ItemGroup>
 
   <!-- Roslyn 脚本组件按目标框架分版本：net8 用 4.14（自带 net8.0 资产，只拖 9.x System.*），

@@ -30,8 +30,8 @@
     <Content Include="favicon.ico" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="NewLife.MySql" Version="1.7.2026.1201" />
-    <PackageReference Include="NewLife.Redis" Version="7.0.2026.1201" />
+    <PackageReference Include="NewLife.MySql" Version="1.7.2027.101" />
+    <PackageReference Include="NewLife.Redis" Version="7.0.2027.101" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\AntJob.Data\AntJob.Data.csproj" />

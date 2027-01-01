@@ -48,9 +48,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="NewLife.Core" Version="12.1.2026.1201" />
-    <PackageReference Include="NewLife.Remoting" Version="4.1.2026.1201" />
-    <PackageReference Include="NewLife.Stardust" Version="3.11.2026.1201" />
+    <PackageReference Include="NewLife.Core" Version="12.2.2027.101" />
+    <PackageReference Include="NewLife.Remoting" Version="4.2.2027.101" />
+    <PackageReference Include="NewLife.Stardust" Version="3.12.2027.101" />
   </ItemGroup>
   
   <ItemGroup>
