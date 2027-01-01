@@ -6,7 +6,7 @@
     <AssemblyTitle>蚂蚁调度管理</AssemblyTitle>
     <Description>AntJob 可视化管理平台，提供任务调度、监控、日志查询和集群管理功能。</Description>
     <Company>新生命开发团队</Company>
-    <Copyright>版权所有(C) 新生命开发团队 2026</Copyright>
+    <Copyright>版权所有(C) 新生命开发团队 2027</Copyright>
     <VersionPrefix>5.1</VersionPrefix>
     <VersionSuffix>$([System.DateTime]::Now.ToString(`yyyy.MMdd`))</VersionSuffix>
     <Version>$(VersionPrefix).$(VersionSuffix)</Version>

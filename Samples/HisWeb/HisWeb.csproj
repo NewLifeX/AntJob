@@ -5,7 +5,7 @@
     <AssemblyTitle>蚂蚁调度 HisWeb 示例</AssemblyTitle>
     <Description>基于 NewLife.Cube 的示例管理站点，演示对业务实体做后台管理。</Description>
     <Company>新生命开发团队</Company>
-    <Copyright>版权所有(C) 新生命开发团队 2026</Copyright>
+    <Copyright>版权所有(C) 新生命开发团队 2027</Copyright>
     <VersionPrefix>1.0</VersionPrefix>
     <VersionSuffix>$([System.DateTime]::Now.ToString(`yyyy.MMdd`))</VersionSuffix>
     <Version>$(VersionPrefix).$(VersionSuffix)</Version>
