@@ -53,7 +53,8 @@ public class RpcClientTests(RpcServerFixture fixture) : IClassFixture<RpcServerF
         var client = new AntClient(CreateSetting("RpcAcquireApp")) { ServiceProvider = fixture.Provider };
         await client.Login();
 
-        await client.AddJobs([new JobModel { Name = "RpcAcquireJob", Mode = JobModes.Time, Enable = true, DataTime = DateTime.Today.AddHours(-2), Step = 30, Offset = 15, MaxTask = 4 }]);
+        // 服务端约定客户端上报 UTC 时间；RPC 序列化会丢失本地 Kind，需显式转换
+        await client.AddJobs([new JobModel { Name = "RpcAcquireJob", Mode = JobModes.Time, Enable = true, DataTime = DateTime.Today.AddHours(-2).ToUniversalTime(), Step = 30, Offset = 15, MaxTask = 4 }]);
 
         var tasks = await client.Acquire("RpcAcquireJob", null, 2);
         Assert.NotNull(tasks);
