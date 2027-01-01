@@ -1,5 +1,25 @@
 # AntJob 版本更新历史
 
+## v5.2.2027.0101 (2027-01-01)
+
+### C# 脚本与扩展库
+- **C# 脚本处理器迁入扩展库**：`CSharpHandler` 从核心包迁移到 `NewLife.AntJob.Extensions`（命名空间 `AntJob.Extensions`），继续基于 Roslyn 执行任务数据中的 C# 脚本；核心包不再携带 Microsoft.CodeAnalysis 传递依赖，升级后请改引扩展包并同步更新 `using`
+- **扩展库新增 net10.0 目标**：`AntJob.Extensions` 覆盖 netstandard2.1、netstandard2.0、net45、net8.0、net10.0；Roslyn 脚本组件按目标框架分版本，net8.0 使用 4.14.0，net10.0 与 netstandard 使用 5.12.0，避免把 10.x System.* 传递依赖带给 net8 下游
+- **蚂蚁代理接入 C# 脚本任务**：`AntJob.Agent` 注册 `CSharpHandler`，调度中心可直接下发 C# 脚本由代理执行
+
+### 依赖升级
+- **NewLife 依赖对齐 2027.01 正式版**：NewLife.Core 12.2.2027.101、NewLife.Remoting 4.2.2027.101、NewLife.Stardust 3.12.2027.101、NewLife.XCode 12.5.2027.101、NewLife.MySql 1.7.2027.101、NewLife.Redis 7.0.2027.101、NewLife.UnitTest 1.2.2026.1201，全部为最新正式版
+- **跨周期稳定引用**：AntWeb 的 NewLife.Cube.Core 保持上一轮正式版 6.17.2026.1202，不随本轮 Cube 升级；HisWeb 示例保持同一正式版
+- **测试与示例**：AntTest 与 AntTest.Web 已核对 NewLife.UnitTest 1.2.2026.1201 为最新正式版并保持；HisData 示例升级至 NewLife.XCode 12.5.2027.101
+
+### 文档
+- **README**：扩充至 20 种语言，重整生态版图、团队介绍、章节顺序与 NuGet 包说明
+- **文档同步**：架构设计与功能清单记录 CSharpHandler 迁移到扩展库；CSharpHandlerTests 改用 AntJob.Extensions 命名空间
+
+> 兼容性提示：核心包中的 `AntJob.Handlers.CSharpHandler` 已移除并迁移为 `AntJob.Extensions.CSharpHandler`，依赖脚本处理器的项目请改引扩展包；net45 目标仍不支持脚本执行。
+
+---
+
 ## v5.1.2026.1202 (2026-12-02)
 
 ### 依赖升级与工程

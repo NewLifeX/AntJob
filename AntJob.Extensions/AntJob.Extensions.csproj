@@ -3,10 +3,10 @@
   <PropertyGroup>
     <TargetFrameworks>netstandard2.1;netstandard2.0;net45;net8.0;net10.0</TargetFrameworks>
     <AssemblyTitle>AntJob Extensions Library</AssemblyTitle>
-    <Description>AntJob extension components on top of the core SDK: SQL-driven, message-driven and dynamic-script scheduling modes. NativeAOT-ready, with built-in runtime localization; targets .NET Framework 4.5, .NET Standard 2.0/2.1 and .NET 8.0.</Description>
+    <Description>AntJob extension components on top of the core SDK: SQL-driven, message-driven and dynamic-script scheduling modes. NativeAOT-ready, with built-in runtime localization; targets .NET Framework 4.5, .NET Standard 2.0/2.1, .NET 8.0 and .NET 10.0.</Description>
     <Company>新生命开发团队</Company>
     <Copyright>©2002-2027 NewLife</Copyright>
-    <VersionPrefix>5.1</VersionPrefix>
+    <VersionPrefix>5.2</VersionPrefix>
     <VersionSuffix>$([System.DateTime]::Now.ToString(`yyyy.MMdd`))</VersionSuffix>
     <Version>$(VersionPrefix).$(VersionSuffix)</Version>
     <FileVersion>$(VersionPrefix).$(VersionSuffix.Split('-')[0])</FileVersion>
@@ -23,14 +23,14 @@
 
   <PropertyGroup>
     <PackageId>NewLife.$(AssemblyName)</PackageId>
-    <PackageDescription>AntJob extension components on top of the core SDK: SQL-driven, message-driven and dynamic-script scheduling modes. NativeAOT-ready, with built-in runtime localization; targets .NET Framework 4.5, .NET Standard 2.0/2.1 and .NET 8.0. 蚂蚁调度扩展库：在核心 SDK 之上提供 SQL 数据驱动、消息驱动与动态脚本等多种调度模式；原生 AOT 就绪，内置运行时多语言消息；单包覆盖 .NET Framework 4.5 至 .NET 8.0 共 4 个目标框架。</PackageDescription>
+    <PackageDescription>AntJob extension components on top of the core SDK: SQL-driven, message-driven and dynamic-script scheduling modes. NativeAOT-ready, with built-in runtime localization; targets .NET Framework 4.5, .NET Standard 2.0/2.1, .NET 8.0 and .NET 10.0. 蚂蚁调度扩展库：在核心 SDK 之上提供 SQL 数据驱动、消息驱动与动态脚本等多种调度模式；原生 AOT 就绪，内置运行时多语言消息；单包覆盖 .NET Framework 4.5、.NET Standard 2.0/2.1、.NET 8.0 与 .NET 10.0 共 5 个目标框架。</PackageDescription>
     <Authors>$(Company)</Authors>
     <PackageProjectUrl>https://newlifex.com/blood/antjob</PackageProjectUrl>
     <PackageIcon>ant.png</PackageIcon>
     <RepositoryUrl>https://github.com/NewLifeX/AntJob</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>新生命团队;X组件;NewLife;AOT;NativeAOT;本地化;$(AssemblyName)</PackageTags>
-    <PackageReleaseNotes>依赖对齐 NewLife.XCode 12.4 与 Roslyn 脚本组件最新正式版；新增 net10.0 目标框架（net8 用 Roslyn 4.14、net10 用 Roslyn 5.12，避免把 10.x System.* 传递依赖带给 net8 下游）；新增 C# 动态脚本处理器 CSharpHandler（自核心包下沉，命名空间 AntJob.Extensions），核心包不再携带 Roslyn 传递依赖；数据模型按 XCode 12.4 模板重生成，过滤器迁移到 Meta.Filters；本地化词表与 AOT 标注保持 0 告警；本版为维护版，核心公共 API 行为不变</PackageReleaseNotes>
+    <PackageReleaseNotes>新增 C# 动态脚本处理器 CSharpHandler（自核心包迁入，命名空间 AntJob.Extensions），脚本可访问作业上下文 ctx，返回值为成功处理数；新增 net10.0 目标框架，net8 用 Roslyn 4.14、net10 用 Roslyn 5.12，避免把 10.x System.* 传递依赖带给 net8 下游；AntJob.Agent 注册 CSharpHandler，支持调度中心下发 C# 脚本任务；依赖对齐 NewLife.XCode 12.5 最新正式版，本地化词表与 AOT 标注保持 0 告警</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IncludeSymbols>true</IncludeSymbols>

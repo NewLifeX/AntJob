@@ -7,7 +7,7 @@
     <Description>AntJob 可视化管理平台，提供任务调度、监控、日志查询和集群管理功能。</Description>
     <Company>新生命开发团队</Company>
     <Copyright>版权所有(C) 新生命开发团队 2027</Copyright>
-    <VersionPrefix>5.1</VersionPrefix>
+    <VersionPrefix>5.2</VersionPrefix>
     <VersionSuffix>$([System.DateTime]::Now.ToString(`yyyy.MMdd`))</VersionSuffix>
     <Version>$(VersionPrefix).$(VersionSuffix)</Version>
     <FileVersion>$(VersionPrefix).$(VersionSuffix.Split('-')[0])</FileVersion>
@@ -21,7 +21,7 @@
     <LangVersion>latest</LangVersion>
     <IsPackable>true</IsPackable>
     <ApplicationIcon>favicon.ico</ApplicationIcon>
-    <PackageReleaseNotes>依赖对齐 NewLife.Cube.Core 6.17.2026.1202、NewLife.Stardust.Extensions 3.11、NewLife.Remoting.Extensions 4.1 等最新正式版；启动改用 Stardust 3.11 的 AddStardust 新签名；服务层查询收敛到实体 Biz 方法，消除字段句柄告警；内嵌 AntJob.Data 同步 XCode 12.4 实体模板；本版为维护版，现有接口与行为不变，数据层仅新增查询辅助方法</PackageReleaseNotes>
+    <PackageReleaseNotes>依赖对齐 NewLife.MySql 1.7.2027.101、NewLife.Remoting.Extensions 4.2.2027.101、NewLife.Stardust.Extensions 3.12.2027.101 最新正式版；NewLife.Cube.Core 保持跨周期稳定引用 6.17.2026.1202；内嵌 AntJob.Data 随 NewLife.XCode 12.5 同步，现有接口与行为不变</PackageReleaseNotes>
     <PackageIcon>ant.png</PackageIcon>
     <PackageReadmeFile>README.nuget.md</PackageReadmeFile>
   </PropertyGroup>
