@@ -45,4 +45,8 @@
   <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0'))">
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- NewLife.Core 12.2 起本地化入口 L 生成在程序集同名命名空间（本工程程序集名为 AntServer） -->
+    <Using Include="AntServer" />
+  </ItemGroup>
 </Project>

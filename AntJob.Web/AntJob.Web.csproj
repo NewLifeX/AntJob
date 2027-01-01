@@ -82,4 +82,8 @@
   <!-- 本宿主基于 ASP.NET Core MVC/Razor，上游明确不支持裁剪与 NativeAOT（https://aka.ms/aspnet/trimming），
        因此不在此项目开启 AOT 分析器：Razor 视图的 dynamic 用法会产生 25 条 IL2026/IL3050 噪声。
        本项目编译进的服务层与数据层源码另有 AntJob.Server 承载，AOT 0 告警由它把关。 -->
+  <ItemGroup>
+    <!-- 本工程程序集名为 AntWeb，NewLife.Core 12.2 起本地化入口 L 生成在程序集同名命名空间 -->
+    <Using Include="AntWeb" />
+  </ItemGroup>
 </Project>
